@@ -13,15 +13,20 @@ protected:
 
     // Standard MurmurHash3-based seeding logic
     // Used by all child classes to ensure d-independent hash functions
-    uint32_t hash(int item, int seed) {
-        uint32_t h = seed ^ item;
-        h ^= h >> 16;
-        h *= 0x85ebca6b;
-        h ^= h >> 13;
-        h *= 0xc2b2ae35;
-        h ^= h >> 16;
-        return h % width;
-    }
+// Add this helper for raw 32-bit values
+uint32_t raw_hash(int item, int seed) {
+    uint32_t h = seed ^ item;
+    h ^= h >> 16;
+    h *= 0x85ebca6b;
+    h ^= h >> 13;
+    h *= 0xc2b2ae35;
+    h ^= h >> 16;
+    return h; // No % width here
+}
+
+uint32_t hash(int item, int seed) {
+    return raw_hash(item, seed) % width;
+}
 
 public:
     BaseSketch(int w, int d) : width(w), depth(d), table(d, std::vector<int>(w, 0)) {}

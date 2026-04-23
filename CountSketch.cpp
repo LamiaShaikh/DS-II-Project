@@ -3,9 +3,9 @@
 CountSketch::CountSketch(int w, int d) : BaseSketch(w, d) {}
 
 int CountSketch::get_sign(int item, int seed) {
-    // We use a different seed offset for the sign hash to ensure independence
-    uint32_t s = hash(item, seed + 1001); 
-    return (s % 2 == 0) ? 1 : -1;
+    // Use the raw 32-bit hash and look at the lowest bit
+    uint32_t s = raw_hash(item, seed + 1001); 
+    return (s & 1) ? 1 : -1; // s & 1 is a faster way to do % 2
 }
 
 void CountSketch::update(int item) {

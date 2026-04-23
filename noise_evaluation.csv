@@ -1,0 +1,5 @@
+Distribution,Algorithm,AvgRelativeError
+Zipfian_1.5,CMS,14.9593
+Zipfian_1.5,CS,18.0904
+Uniform,CMS,6.46213
+Uniform,CS,1.36064
